@@ -1,0 +1,63 @@
+# ==========================================
+# DIGITAL LOGIC ENGINEERING LAB
+# ==========================================
+
+# Arquivos compilados
+build/
+*.vvp
+*.o
+*.out
+a.out
+
+# Arquivos de simulacao HDL
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.vpd
+*.wlf
+
+# Arquivos temporarios do Vim
+*.swp
+*.swo
+*.swn
+*~
+.netrwhist
+
+# Arquivos temporarios do Linux
+*.tmp
+*.bak
+core
+core.*
+
+# Configuracoes de editores
+.vscode/
+.idea/
+
+# Ferramentas de sintese de hardware
+*.jou
+*.bit
+*.dcp
+*.wdb
+.Xil/
+xsim.dir/
+
+# Cache Python
+__pycache__/
+*.pyc
+.venv/
+
+# Variaveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+
+# Arquivos de outros sistemas operacionais
+.DS_Store
+Thumbs.db
+
+# Relatorios temporarios
+*.log
+
+# Preservar resultados de testes para o portfolio
+!results/*.log
