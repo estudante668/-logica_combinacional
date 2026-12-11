@@ -35,4 +35,9 @@ module xnor_gate(input wire a, b, output wire y);
     assign y = ~(a ^ b);
 endmodule
 
+// Multiplexador 2:1
+module mux_gate(input wire a, b, sel, output wire y);
+    assign y = (~sel & a) | (sel & b);
+endmodule
+
 `default_nettype wire
