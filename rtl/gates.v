@@ -40,4 +40,10 @@ module mux_gate(input wire a, b, sel, output wire y);
     assign y = (~sel & a) | (sel & b);
 endmodule
 
+// Demultiplexador 1:2
+module dmux_gate(input wire in, sel, output wire a, b);
+    assign a = in & ~sel;
+    assign b = in & sel;
+endmodule
+
 `default_nettype wire

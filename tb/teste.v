@@ -3,10 +3,10 @@
 
 module teste;
 
-    // Sinais de entrada
+    // Entradas
     reg a, b, sel;
 
-    // Sinais de saida
+    // Saidas
     wire y_and;
     wire y_or;
     wire y_nand;
@@ -15,6 +15,8 @@ module teste;
     wire y_nor;
     wire y_xnor;
     wire y_mux;
+    wire y_dmux_a;
+    wire y_dmux_b;
 
     // Instancias dos circuitos
     and_gate  g1(a, b, y_and);
@@ -25,15 +27,18 @@ module teste;
     nor_gate  g6(a, b, y_nor);
     xnor_gate g7(a, b, y_xnor);
     mux_gate  g8(a, b, sel, y_mux);
+    dmux_gate g9(a, sel, y_dmux_a, y_dmux_b);
 
     initial begin
 
-        $display("A B SEL | AND OR NAND XOR NOT NOR XNOR MUX");
-        $display("-----------------------------------------");
+        $display("A B SEL | AND OR NAND XOR NOT NOR XNOR MUX | DMUX_A DMUX_B");
 
-        $monitor("%b %b  %b  |  %b   %b   %b    %b   %b   %b    %b    %b",
-                 a, b, sel, y_and, y_or, y_nand,
-                 y_xor, y_not, y_nor, y_xnor, y_mux);
+        $monitor("%b %b  %b  |  %b   %b   %b    %b   %b   %b    %b    %b  |    %b      %b",
+                 a, b, sel,
+                 y_and, y_or, y_nand,
+                 y_xor, y_not, y_nor,
+                 y_xnor, y_mux,
+                 y_dmux_a, y_dmux_b);
 
         // Testes com SEL = 0
         a = 0; b = 0; sel = 0; #10;

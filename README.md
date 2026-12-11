@@ -58,7 +58,7 @@ digital-logic-lab/
 | nor_gate | NOR | 2 | 1 |
 | xnor_gate | XNOR | 2 | 1 |
 | mux_gate | Multiplexador 2:1 | 3 | 1 |
-
+| dmux_gate | Demultiplexador 1:2 | 2 | 2 |
 ## Implementação em Verilog HDL
 
 ### Porta AND
@@ -109,7 +109,24 @@ SEL ──────┘
 | 1 | B |
 
 O circuito representa a composição lógica de uma porta NOT, duas portas AND e uma porta OR.
+### Demultiplexador 1:2
 
+```verilog
+module dmux_gate(input wire in, sel, output wire a, b);
+    assign a = in & ~sel;
+    assign b = in & sel;
+endmodule
+```
+
+O demultiplexador direciona uma entrada de dados
+para uma entre duas saídas.
+
+| IN | SEL | A | B |
+|---|---|---|---|
+| 0 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 1 |
 ## Tecnologias utilizadas
 
 - Verilog HDL
@@ -236,7 +253,7 @@ A simulação funcional ainda não representa uma validação física de tempori
 - [x] XNOR
 - [x] MUX 2:1 — implementação
 - [ ] MUX 2:1 — confirmação dos testes
-- [ ] DMUX
+- [x] DMUX
 - [ ] Not16
 - [ ] And16
 - [ ] Or16
